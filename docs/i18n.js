@@ -22,6 +22,7 @@ window.RW_LANGS = [
 
 window.RW_I18N = {
   bg: {
+    lightTitle: "Светлинен екран", lightIntensity: "Интензивност", lightWarmth: "Топлина", lightColor: "Цвят", lightNeutral: "Неутрален",
     install: 'Инсталирай', favorites: 'Любими', about: 'За приложението', language: 'Език', tagline: 'радио от целия свят', sort: 'Подреждане',
     livePill: 'На живо от {n} държави', heroA: 'Чуй света', heroB: 'около себе си',
     lead: '{s} радиостанции от {c} държави — на живо и без регистрация. Инсталирай го като приложение и слушай навсякъде.',
@@ -60,6 +61,7 @@ window.RW_I18N = {
     tpGlobe: 'контури на сушата за глобуса', tpFlags: 'изображения на знамената', publicDomain: 'публично достояние', publicDomainIsc: 'публично достояние / ISC',
   },
   en: {
+    lightTitle: "Screen light", lightIntensity: "Intensity", lightWarmth: "Warmth", lightColor: "Colour", lightNeutral: "Neutral",
     install: 'Install', favorites: 'Favorites', about: 'About', language: 'Language', tagline: 'radio from around the world', sort: 'Sort',
     livePill: 'Live from {n} countries', heroA: 'Tune in to', heroB: 'the planet.',
     lead: '{s} radio stations from {c} countries — live, no sign-up. Install it as an app and listen anywhere.',
@@ -98,6 +100,7 @@ window.RW_I18N = {
     tpGlobe: 'land outlines for the globe', tpFlags: 'flag images', publicDomain: 'public domain', publicDomainIsc: 'public domain / ISC',
   },
   nb: {
+    lightTitle: "Skjermlys", lightIntensity: "Lysstyrke", lightWarmth: "Varme", lightColor: "Farge", lightNeutral: "Nøytral",
     install: 'Installer', favorites: 'Favoritter', about: 'Om appen', language: 'Språk', tagline: 'radio fra hele verden', sort: 'Sortering',
     livePill: 'Direkte fra {n} land', heroA: 'Still inn på', heroB: 'planeten.',
     lead: '{s} radiostasjoner fra {c} land – direkte og uten registrering. Installer den som en app og lytt hvor som helst.',
@@ -136,6 +139,7 @@ window.RW_I18N = {
     tpGlobe: 'landkonturer for jordkloden', tpFlags: 'flaggbilder', publicDomain: 'allemannseie (public domain)', publicDomainIsc: 'allemannseie / ISC',
   },
   de: {
+    lightTitle: "Bildschirmlicht", lightIntensity: "Helligkeit", lightWarmth: "Wärme", lightColor: "Farbe", lightNeutral: "Neutral",
     install: 'Installieren', favorites: 'Favoriten', about: 'Über die App', language: 'Sprache', tagline: 'Radio aus aller Welt', sort: 'Sortierung',
     livePill: 'Live aus {n} Ländern', heroA: 'Hör rein in', heroB: 'die ganze Welt.',
     lead: '{s} Radiosender aus {c} Ländern – live und ohne Anmeldung. Als App installieren und überall hören.',
@@ -174,6 +178,7 @@ window.RW_I18N = {
     tpGlobe: 'Landumrisse für den Globus', tpFlags: 'Flaggenbilder', publicDomain: 'gemeinfrei', publicDomainIsc: 'gemeinfrei / ISC',
   },
   es: {
+    lightTitle: "Luz de pantalla", lightIntensity: "Intensidad", lightWarmth: "Calidez", lightColor: "Color", lightNeutral: "Neutro",
     install: 'Instalar', favorites: 'Favoritas', about: 'Acerca de', language: 'Idioma', tagline: 'radio de todo el mundo', sort: 'Ordenar',
     livePill: 'En directo desde {n} países', heroA: 'Sintoniza', heroB: 'el planeta.',
     lead: '{s} emisoras de {c} países, en directo y sin registro. Instálala como app y escucha en cualquier lugar.',
@@ -212,6 +217,7 @@ window.RW_I18N = {
     tpGlobe: 'contornos de tierra para el globo', tpFlags: 'imágenes de banderas', publicDomain: 'dominio público', publicDomainIsc: 'dominio público / ISC',
   },
   fr: {
+    lightTitle: "Éclairage d’écran", lightIntensity: "Intensité", lightWarmth: "Chaleur", lightColor: "Couleur", lightNeutral: "Neutre",
     install: 'Installer', favorites: 'Favoris', about: 'À propos', language: 'Langue', tagline: 'la radio du monde entier', sort: 'Tri',
     livePill: 'En direct de {n} pays', heroA: 'À l’écoute de', heroB: 'la planète.',
     lead: '{s} stations de radio de {c} pays, en direct et sans inscription. Installez-la comme une app et écoutez partout.',
@@ -250,6 +256,7 @@ window.RW_I18N = {
     tpGlobe: 'contours des terres pour le globe', tpFlags: 'images des drapeaux', publicDomain: 'domaine public', publicDomainIsc: 'domaine public / ISC',
   },
   it: {
+    lightTitle: "Luce dello schermo", lightIntensity: "Intensità", lightWarmth: "Tonalità calda", lightColor: "Colore", lightNeutral: "Neutro",
     install: 'Installa', favorites: 'Preferiti', about: 'Informazioni', language: 'Lingua', tagline: 'radio da tutto il mondo', sort: 'Ordina',
     livePill: 'In diretta da {n} paesi', heroA: 'Sintonizzati sul', heroB: 'pianeta.',
     lead: '{s} stazioni radio da {c} paesi, in diretta e senza registrazione. Installala come app e ascolta ovunque.',
@@ -288,6 +295,7 @@ window.RW_I18N = {
     tpGlobe: 'contorni delle terre emerse per il globo', tpFlags: 'immagini delle bandiere', publicDomain: 'pubblico dominio', publicDomainIsc: 'pubblico dominio / ISC',
   },
   pt: {
+    lightTitle: "Luz da tela", lightIntensity: "Intensidade", lightWarmth: "Temperatura", lightColor: "Cor", lightNeutral: "Neutro",
     install: 'Instalar', favorites: 'Favoritas', about: 'Sobre', language: 'Idioma', tagline: 'rádio do mundo inteiro', sort: 'Ordenar',
     livePill: 'Ao vivo de {n} países', heroA: 'Sintonize', heroB: 'o planeta.',
     lead: '{s} estações de rádio de {c} países, ao vivo e sem cadastro. Instale como app e ouça em qualquer lugar.',
@@ -326,6 +334,7 @@ window.RW_I18N = {
     tpGlobe: 'contornos dos continentes para o globo', tpFlags: 'imagens das bandeiras', publicDomain: 'domínio público', publicDomainIsc: 'domínio público / ISC',
   },
   ru: {
+    lightTitle: "Подсветка экрана", lightIntensity: "Яркость", lightWarmth: "Теплота", lightColor: "Цвет", lightNeutral: "Нейтральный",
     install: 'Установить', favorites: 'Избранное', about: 'О приложении', language: 'Язык', tagline: 'радио со всего мира', sort: 'Сортировка',
     livePill: { one: 'В эфире из {n} страны', other: 'В эфире из {n} стран' }, heroA: 'Настройся на', heroB: 'планету.',
     lead: 'Радиостанций: {s} из {c} стран — в прямом эфире и без регистрации. Установи как приложение и слушай где угодно.',
@@ -365,6 +374,7 @@ window.RW_I18N = {
     tpGlobe: 'контуры суши для глобуса', tpFlags: 'изображения флагов', publicDomain: 'общественное достояние', publicDomainIsc: 'общественное достояние / ISC',
   },
   tr: {
+    lightTitle: "Ekran ışığı", lightIntensity: "Parlaklık", lightWarmth: "Sıcaklık", lightColor: "Renk", lightNeutral: "Nötr",
     install: 'Yükle', favorites: 'Favoriler', about: 'Hakkında', language: 'Dil', tagline: 'dünyanın dört bir yanından radyo', sort: 'Sıralama',
     livePill: '{n} ülkeden canlı yayın', heroA: 'Dünyanın', heroB: 'frekansını yakala.',
     lead: '{c} ülkeden {s} radyo istasyonu; canlı ve üyelik gerektirmeden. Uygulama olarak yükle, her yerde dinle.',
@@ -403,6 +413,7 @@ window.RW_I18N = {
     tpGlobe: 'küre için kara sınırları', tpFlags: 'bayrak görselleri', publicDomain: 'kamu malı', publicDomainIsc: 'kamu malı / ISC',
   },
   ar: {
+    lightTitle: "إضاءة الشاشة", lightIntensity: "الشدة", lightWarmth: "الدفء", lightColor: "اللون", lightNeutral: "محايد",
     install: 'تثبيت', favorites: 'المفضلة', about: 'حول التطبيق', language: 'اللغة', tagline: 'راديو من كل أنحاء العالم', sort: 'الترتيب',
     livePill: 'بث مباشر من {n} دولة', heroA: 'استمع إلى', heroB: 'العالم كله.',
     lead: '{s} محطة إذاعية من {c} دولة، بثًا مباشرًا ودون تسجيل. ثبّته كتطبيق واستمع في أي مكان.',
@@ -442,6 +453,7 @@ window.RW_I18N = {
     tpGlobe: 'حدود اليابسة للكرة الأرضية', tpFlags: 'صور الأعلام', publicDomain: 'ملك عام', publicDomainIsc: 'ملك عام / ISC',
   },
   hi: {
+    lightTitle: "स्क्रीन की रोशनी", lightIntensity: "तीव्रता", lightWarmth: "गर्माहट", lightColor: "रंग", lightNeutral: "तटस्थ",
     install: 'इंस्टॉल करें', favorites: 'पसंदीदा', about: 'ऐप के बारे में', language: 'भाषा', tagline: 'दुनिया भर का रेडियो', sort: 'क्रम',
     livePill: '{n} देशों से लाइव', heroA: 'पूरी दुनिया का', heroB: 'रेडियो सुनें।',
     lead: '{c} देशों के {s} रेडियो स्टेशन — लाइव और बिना रजिस्ट्रेशन। इसे ऐप की तरह इंस्टॉल करें और कहीं भी सुनें।',
@@ -480,6 +492,7 @@ window.RW_I18N = {
     tpGlobe: 'ग्लोब के लिए ज़मीन की रूपरेखा', tpFlags: 'झंडों की तस्वीरें', publicDomain: 'सार्वजनिक डोमेन', publicDomainIsc: 'सार्वजनिक डोमेन / ISC',
   },
   zh: {
+    lightTitle: "屏幕补光", lightIntensity: "亮度", lightWarmth: "色温", lightColor: "颜色", lightNeutral: "中性",
     install: '安装', favorites: '收藏', about: '关于', language: '语言', tagline: '收听全世界的电台', sort: '排序',
     livePill: '来自 {n} 个国家和地区的直播', heroA: '收听', heroB: '整个星球。',
     lead: '来自 {c} 个国家和地区的 {s} 个电台，实时直播，无需注册。把它安装为应用，随时随地收听。',
@@ -518,6 +531,7 @@ window.RW_I18N = {
     tpGlobe: '地球仪的陆地轮廓', tpFlags: '旗帜图片', publicDomain: '公有领域', publicDomainIsc: '公有领域 / ISC',
   },
   ja: {
+    lightTitle: "画面ライト", lightIntensity: "明るさ", lightWarmth: "色温度", lightColor: "色", lightNeutral: "ニュートラル",
     install: 'インストール', favorites: 'お気に入り', about: 'このアプリについて', language: '言語', tagline: '世界中のラジオ', sort: '並べ替え',
     livePill: '{n} の国と地域からライブ配信', heroA: '世界の音に', heroB: 'チューニング。',
     lead: '{c} の国と地域から {s} のラジオ局をライブで。登録は不要です。アプリとしてインストールすれば、どこでも聴けます。',
@@ -556,6 +570,7 @@ window.RW_I18N = {
     tpGlobe: '地球儀の陸地の輪郭', tpFlags: '国旗の画像', publicDomain: 'パブリックドメイン', publicDomainIsc: 'パブリックドメイン / ISC',
   },
   ko: {
+    lightTitle: "화면 조명", lightIntensity: "밝기", lightWarmth: "색온도", lightColor: "색상", lightNeutral: "중립",
     install: '설치', favorites: '즐겨찾기', about: '앱 정보', language: '언어', tagline: '전 세계 라디오', sort: '정렬',
     livePill: '{n}개 국가에서 생방송', heroA: '온 세상에', heroB: '채널을 맞추세요.',
     lead: '{c}개 국가의 라디오 방송국 {s}개를 실시간으로, 가입 없이 들어 보세요. 앱으로 설치하면 어디서나 들을 수 있습니다.',

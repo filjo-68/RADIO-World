@@ -10,6 +10,13 @@
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SLEEP_STEPS = [0, 15, 30, 45, 60, 90];
 
+  // Entering a WebKit pinch must not magnify the app when Safari ignores viewport scale limits.
+  if ('ongesturestart' in window) {
+    const stopGestureZoom = e => e.preventDefault();
+    document.addEventListener('gesturestart', stopGestureZoom, { passive: false });
+    document.addEventListener('gesturechange', stopGestureZoom, { passive: false });
+  }
+
   // ---------- storage ----------
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('rw.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -175,6 +182,56 @@
   });
   darkMQ.addEventListener?.('change', () => { if (theme === 'auto') { applyTheme(); renderLook(); } });
 
+  // ---------- screen light ----------
+  const lightScreen = $('#lightScreen');
+  const lightButton = $('#lightBtn');
+  const lightBack = $('#lightBack');
+  const lightSliders = $$('input.light-range');
+  const savedLight = LS.get('screenLight', {});
+  for (const slider of lightSliders) {
+    const value = savedLight?.[slider.name];
+    if (Number.isFinite(value)) slider.value = value;
+  }
+
+  function paintLight() {
+    const [intensity, warmth, hue] = lightSliders.map(slider => slider.valueAsNumber);
+    const tint = warmth < 0 ? '128, 191, 255' : '255, 180, 106';
+    lightScreen.style.setProperty('--light-base', hue ? 'hsl(' + (hue - 1) + ', 85%, 70%)' : '#fff');
+    lightScreen.style.setProperty('--light-tint', 'rgba(' + tint + ', ' + Math.abs(warmth) / 240 + ')');
+    lightScreen.style.setProperty('--light-dimmer', 'rgba(0, 0, 0, ' + (1 - intensity / 100) + ')');
+    lightSliders[2].setAttribute('aria-valuetext', hue ? fmtNum(hue - 1) + '°' : t('lightNeutral'));
+  }
+
+  let closingLight = false;
+  function syncLightScreen() {
+    closingLight = false;
+    if (history.state?.screenLight) {
+      if (!lightScreen.open) lightScreen.showModal();
+    } else if (lightScreen.open) {
+      lightScreen.close();
+      lightButton.focus({ preventScroll: true });
+    }
+  }
+  function closeLightScreen() {
+    if (closingLight) return;
+    closingLight = true;
+    history.back();
+  }
+  lightButton.addEventListener('click', () => {
+    history.pushState({ screenLight: true }, '');
+    syncLightScreen();
+  });
+  lightBack.addEventListener('click', closeLightScreen);
+  lightScreen.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeLightScreen();
+  });
+  lightScreen.addEventListener('input', () => {
+    paintLight();
+    LS.set('screenLight', Object.fromEntries(lightSliders.map(slider => [slider.name, slider.valueAsNumber])));
+  });
+  window.addEventListener('popstate', syncLightScreen);
+
   // ---------- language ----------
   function applyLang() {
     document.documentElement.lang = META[lang].locale;
@@ -193,6 +250,10 @@
     $('#sleepBtn').setAttribute('aria-label', t('sleep')); $('#sleepBtn').title = t('sleep');
     $('#installSheet [data-close]').setAttribute('aria-label', t('close'));
     $('#lookSheet [data-close]').setAttribute('aria-label', t('close'));
+    lightButton.title = t('lightTitle'); lightButton.setAttribute('aria-label', t('lightTitle'));
+    lightScreen.setAttribute('aria-label', t('lightTitle'));
+    lightBack.setAttribute('aria-label', t('back'));
+    paintLight();
     applyTheme(); renderSleepSeg(); updatePlayerUI();
   }
   function openLangSheet() {
@@ -794,4 +855,5 @@
   // ---------- start ----------
   applyLang();
   route();
+  syncLightScreen();
 })();

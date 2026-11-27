@@ -58,7 +58,7 @@
 
 /* ---------- base ---------- */
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; touch-action: manipulation; touch-action: pan-x pan-y; }
 body {
   background: var(--bg); color: var(--text); font: 15px/1.5 var(--body); font-weight: 500;
   padding-bottom: calc(var(--player-h) + env(safe-area-inset-bottom) + 28px);
@@ -104,6 +104,15 @@ button { font: inherit; color: inherit; }
 .icon-btn.active { color: var(--accent); }
 .icon-btn.glow { border-color: transparent; background: var(--grad); color: var(--on-grad); box-shadow: 0 8px 24px color-mix(in srgb, var(--c2) 35%, transparent); }
 @media (max-width: 600px) { .icon-btn .lbl { display: none; } .brand span { display: none; } }
+
+@media (max-width: 380px) {
+  .topbar { gap: 6px; padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  .top-actions { gap: 4px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .top-actions .icon-btn { padding-inline: 8px; gap: 5px; }
+}
+@media (max-width: 340px) {
+  #installBtn:not(.hidden) ~ #langBtn .code { display: none; }
+}
 
 /* ---------- layout ---------- */
 main { max-width: 1160px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-left)) 24px; outline: none; }
@@ -496,3 +505,47 @@ select option { background: var(--panel-solid); color: var(--text); }
 .toggle[aria-checked="true"] .sw::after { inset-inline-start: 21px; }
 .look-actions { display: flex; gap: 10px; margin-top: 22px; }
 .look-actions .btn { flex: 1; height: 48px; font-size: 14px; padding: 0 12px; }
+
+/* ---------- screen light ---------- */
+html:has(#lightScreen[open]) { overflow: hidden; }
+.light-screen {
+  position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  border: 0; color: #fff; color-scheme: dark; overflow: auto; overscroll-behavior: contain;
+  padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background-color: var(--light-base, #fff);
+  background-image: linear-gradient(var(--light-dimmer, transparent), var(--light-dimmer, transparent)),
+                    linear-gradient(var(--light-tint, transparent), var(--light-tint, transparent));
+}
+.light-screen[open] { display: flex; flex-direction: column; gap: 12px; }
+.light-screen::backdrop { background: transparent; }
+.light-screen .light-back {
+  align-self: flex-start; background: #171822; color: #fff; border-color: #515465;
+}
+.light-controls {
+  flex: none; align-self: center; margin-block-start: auto; width: min(100%, 390px);
+  padding: 7px 14px; border: 1px solid #515465; border-radius: 18px;
+  background: #171822; color: #fff;
+}
+.light-controls label {
+  display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  align-items: center; gap: 10px; font-size: 13px; font-weight: 750;
+}
+.light-controls label span { overflow-wrap: anywhere; }
+.light-range {
+  --light-rail: linear-gradient(90deg, #454752, #fff);
+  appearance: none; -webkit-appearance: none; background: none; direction: ltr;
+  display: block; margin: 0; width: 100%; min-width: 0; height: 36px; cursor: pointer;
+}
+.light-range[name="warmth"] { --light-rail: linear-gradient(90deg, #7dbbff, #fff, #ffac66); }
+.light-range[name="color"] {
+  --light-rail: linear-gradient(90deg, white, #fb7979 6%, #ffd177, #e9f979, #85f985, #81ecfa, #7c97fa, #d28afb, #fb7979);
+}
+.light-range::-webkit-slider-runnable-track { height: 7px; border-radius: 20px; background: var(--light-rail); }
+.light-range::-moz-range-track { height: 7px; border-radius: 20px; background: var(--light-rail); }
+.light-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6.5px;
+  border: 2px solid #171822; border-radius: 50%; background: #fff;
+}
+.light-range::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #171822; border-radius: 50%; background: #fff; }
+.light-screen :is(button, input):focus-visible { outline: 2px solid #8ddcff; outline-offset: 3px; }
